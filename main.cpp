@@ -10,7 +10,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     LockWorkStation();
 
     // モニタをオフにする (lParam: 2=OFF, 1=低電力, -1=ON)
-    SendMessage(HWND_BROADCAST, WM_SYSCOMMAND, SC_MONITORPOWER, (LPARAM)2);
+    SendMessageTimeout(HWND_BROADCAST, WM_SYSCOMMAND, SC_MONITORPOWER, (LPARAM)2, SMTO_ABORTIFHUNG, 1000, nullptr);
 
     return 0;
 }
