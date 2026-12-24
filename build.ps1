@@ -25,7 +25,7 @@ if ($Clean) {
 }
 
 Write-Host "ビルド中..." -ForegroundColor Cyan
-cmake -B build -G "Visual Studio 18 2026"
+cmake -B build
 cmake --build build --config Release
 
 if ($LASTEXITCODE -eq 0) {
