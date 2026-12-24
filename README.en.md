@@ -2,6 +2,7 @@
 [![日本語](https://img.shields.io/badge/lang-日本語-red)](README.md)
 [![English](https://img.shields.io/badge/lang-English-blue)](README.en.md)
 [![Release](https://img.shields.io/github/v/release/aviscaerulea/monitor-off)](https://github.com/aviscaerulea/monitor-off/releases/latest)
+[![License](https://img.shields.io/github/license/aviscaerulea/monitor-off)](LICENSE)
 [![Build](https://github.com/aviscaerulea/monitor-off/actions/workflows/release.yml/badge.svg)](https://github.com/aviscaerulea/monitor-off/actions/workflows/release.yml)
 
 A Windows tool that locks the desktop and turns off the monitor.
@@ -47,7 +48,3 @@ monitor-off.exe
 ## Limitations
 
 - If the lock cannot be started, the tool leaves the monitor on and exits with code 1
-
-## License
-
-MIT License

@@ -2,6 +2,7 @@
 [![日本語](https://img.shields.io/badge/lang-日本語-red)](README.md)
 [![English](https://img.shields.io/badge/lang-English-blue)](README.en.md)
 [![Release](https://img.shields.io/github/v/release/aviscaerulea/monitor-off)](https://github.com/aviscaerulea/monitor-off/releases/latest)
+[![License](https://img.shields.io/github/license/aviscaerulea/monitor-off)](LICENSE)
 [![Build](https://github.com/aviscaerulea/monitor-off/actions/workflows/release.yml/badge.svg)](https://github.com/aviscaerulea/monitor-off/actions/workflows/release.yml)
 
 デスクトップをロックし、モニタの電源を OFF にする Windows 用のツールです。
@@ -47,7 +48,3 @@ monitor-off.exe
 ## 制限事項
 
 - ロックを開始できない場合は、モニタの電源を OFF にせず、終了コード 1 で終了する
-
-## ライセンス
-
-MIT License
