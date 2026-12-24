@@ -7,9 +7,9 @@ $ErrorActionPreference = "Stop"
 # プロジェクトルートに移動
 Set-Location $PSScriptRoot
 
-# VS 開発環境をロード（公式 DLL モジュール方式、Build Tools 対応）
 $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
-$vsPath = & $vswhere -products '*' -latest -property installationPath  # Build Tools 単体環境にも対応
+# vswhere は、-products を省くと Build Tools を検索対象に含めない
+$vsPath = & $vswhere -products '*' -latest -property installationPath
 if (-not $vsPath) { Write-Error "Visual Studio / Build Tools が見つからない"; exit 1 }
 
 $devShellDll = Join-Path $vsPath "Common7\Tools\Microsoft.VisualStudio.DevShell.dll"
@@ -22,11 +22,10 @@ if ($Clean) {
     if (Test-Path "build") {
         Remove-Item -Recurse -Force "build"
     }
-    cmake -B build -G "Visual Studio 18 2026"
 }
 
-# ビルド実行
 Write-Host "ビルド中..." -ForegroundColor Cyan
+cmake -B build -G "Visual Studio 18 2026"
 cmake --build build --config Release
 
 if ($LASTEXITCODE -eq 0) {
