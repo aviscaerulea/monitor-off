@@ -7,8 +7,15 @@ $ErrorActionPreference = "Stop"
 # プロジェクトルートに移動
 Set-Location $PSScriptRoot
 
-# Visual Studio 環境を有効化
-Enable-VSDev
+# VS 開発環境をロード（公式 DLL モジュール方式、Build Tools 対応）
+$vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+$vsPath = & $vswhere -products '*' -latest -property installationPath  # Build Tools 単体環境にも対応
+if (-not $vsPath) { Write-Error "Visual Studio / Build Tools が見つからない"; exit 1 }
+
+$devShellDll = Join-Path $vsPath "Common7\Tools\Microsoft.VisualStudio.DevShell.dll"
+if (-not (Test-Path $devShellDll)) { Write-Error "DevShell.dll が見つからない: $devShellDll"; exit 1 }
+Import-Module $devShellDll
+Enter-VsDevShell -VsInstallPath $vsPath -SkipAutomaticLocation -DevCmdArguments "-arch=x64"
 
 if ($Clean) {
     Write-Host "クリーンビルドを実行します..." -ForegroundColor Cyan
